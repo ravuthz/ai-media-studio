@@ -1,0 +1,38 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: "Kantumruy Pro";
+  src: url("/fonts/Kantumruy%20Pro.ttf") format("truetype");
+  font-display: swap;
+}
+
+@theme {
+  --font-sans: "Inter", "Kantumruy Pro", ui-sans-serif, system-ui, sans-serif;
+  --color-bg: #0e0f12;
+  --color-panel: #16181d;
+  --color-panel-2: #1d2027;
+  --color-line: #2a2e37;
+  --color-muted: #8a91a0;
+  --color-accent: #6d8cff;
+  --color-accent-strong: #4f6ff0;
+  --color-ok: #3ecf8e;
+  --color-warn: #f5b73b;
+  --color-bad: #f26d6d;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+body {
+  @apply bg-bg text-zinc-100 antialiased;
+  font-family: var(--font-sans);
+}
+::selection {
+  background: color-mix(in srgb, var(--color-accent) 40%, transparent);
+}
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-line) transparent;
+}

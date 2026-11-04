@@ -1,0 +1,32 @@
+{
+  "name": "ai-media-studio",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "apps/*",
+    "packages/*",
+    "workers/render"
+  ],
+  "scripts": {
+    "dev": "concurrently -k -n api,render,media,web -c blue,magenta,yellow,green 'bun run dev:api' 'bun run dev:render' 'bun run dev:media' 'bun run dev:web'",
+    "dev:api": "bun --cwd apps/api --env-file=../../.env --watch src/server.ts",
+    "dev:web": "cd apps/web && bunx vite",
+    "dev:render": "bun --cwd workers/render --env-file=../../.env --watch src/main.ts",
+    "dev:media": "cd workers/media && uv run media-worker",
+    "db:migrate": "bun --cwd apps/api run db:migrate",
+    "db:generate": "bun --cwd apps/api run db:generate",
+    "test": "bun test packages apps workers/render",
+    "test:media": "cd workers/media && uv run pytest -q",
+    "typecheck": "bun run --filter '*' typecheck",
+    "lint": "biome check .",
+    "format": "biome format --write .",
+    "start:api": "bun --cwd apps/api --env-file=../../.env src/server.ts",
+    "start:render": "bun --cwd workers/render --env-file=../../.env src/main.ts"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.6.5",
+    "bun-types": "^1.4.4",
+    "concurrently": "^10.0.6",
+    "typescript": "^7.0.2"
+  }
+}

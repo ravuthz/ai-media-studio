@@ -1,0 +1,17 @@
+{
+  "name": "@ams/render-worker",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "bun --watch src/main.ts",
+    "start": "bun src/main.ts",
+    "test": "bun test",
+    "typecheck": "tsc -p ."
+  },
+  "dependencies": {
+    "@ams/core": "workspace:*",
+    "@ams/db": "workspace:*",
+    "drizzle-orm": "^0.45.4"
+  }
+}

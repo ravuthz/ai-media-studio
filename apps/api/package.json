@@ -1,0 +1,21 @@
+{
+  "name": "@ams/api",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "bun --watch src/server.ts",
+    "start": "bun src/server.ts",
+    "db:migrate": "bun ../../packages/db/src/migrate.ts",
+    "db:generate": "cd ../../packages/db && bunx drizzle-kit generate",
+    "test": "bun test",
+    "typecheck": "tsc -p ."
+  },
+  "dependencies": {
+    "@ams/core": "workspace:*",
+    "@ams/db": "workspace:*",
+    "drizzle-orm": "^0.45.4",
+    "hono": "^4.13.16",
+    "zod": "^4.6.7"
+  }
+}

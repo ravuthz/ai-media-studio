@@ -1,0 +1,15 @@
+# Postgres for local development. Run the app itself with `bun run dev` (see README).
+services:
+  postgres:
+    image: postgres:17
+    environment:
+      POSTGRES_USER: ams
+      POSTGRES_PASSWORD: ams
+      POSTGRES_DB: ai_media_studio
+    ports: ["5432:5432"]
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: pg_isready -U ams
+      interval: 5s
+volumes:
+  pgdata:
