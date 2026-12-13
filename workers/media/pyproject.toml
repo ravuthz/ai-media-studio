@@ -5,7 +5,7 @@ description = "AI media jobs (speech, transcription) for AI Media Studio"
 requires-python = ">=3.11,<3.14"
 dependencies = [
   "psycopg[binary,pool]>=3.2",
-  "edge-tts>=7.0",
+  "edge-tts>=7.3.0",
 ]
 
 [project.optional-dependencies]
